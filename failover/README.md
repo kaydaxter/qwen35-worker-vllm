@@ -1,6 +1,6 @@
 # Failover: servir gemma-4-31B (128k) fuera de RunPod
 
-Plan de contingencia si RunPod aplica su ToS o se queda sin capacidad.
+Plan de contingencia por si RunPod se queda sin capacidad o tiene una caída.
 El objetivo: conmutar en < 1 hora sin tocar el backend (misma API OpenAI).
 
 ## Clave de diseño
@@ -10,7 +10,7 @@ normales, así que se usa la **imagen oficial de vLLM directamente** —
 `vllm/vllm-openai:v0.24.0` — que expone la API OpenAI en el puerto 8000.
 El backend solo cambia la URL base (y el header de auth si se configura).
 
-## Koyeb (primario de failover — ToS limpio, scale-to-zero)
+## Koyeb (primario de failover, scale-to-zero)
 
 Requisitos: cuenta Pro ($29/mes), CLI `koyeb` con token.
 
